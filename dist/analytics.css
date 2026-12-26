@@ -1,0 +1,60 @@
+.chart-window-panel{padding:22px 25px;margin-bottom:16px}
+.chart-window-panel h2{font-size:18px;margin:6px 0 0}
+.chart-window-panel .chart-footnote{margin-top:7px}
+.chart-window-controls{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:18px}
+.chart-window-controls label{display:flex;flex-direction:column;gap:7px;font-size:11px;color:var(--muted)}
+.chart-window-controls input,.chart-window-controls select{font-size:12px;min-height:39px}
+.chart-window-controls input[type=number]{width:115px}
+.chart-window-controls>.text-link{padding:11px 0}
+@media(max-width:760px){.chart-window-panel{padding:18px 14px}.chart-window-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.chart-window-controls label{min-width:0}.chart-window-controls input,.chart-window-controls select,.chart-window-controls input[type=number]{width:100%;min-width:0}.chart-window-controls>.text-link{justify-self:start}}
+.interactive-charts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+.interactive-card{padding:25px;min-width:0}
+.interactive-card .panel-header{margin-bottom:12px;gap:10px;align-items:center;flex-wrap:wrap}
+.interactive-card h2{font-size:20px;margin-bottom:0}
+.chart-readout{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-height:58px;flex-wrap:wrap;margin:18px 0 6px}
+.chart-readout>.muted{font-size:10px;line-height:1.7}
+.chart-selection{background:#f0f4eb;color:var(--ink);border:1px solid transparent;padding:9px 12px;border-radius:9px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;text-align:left;cursor:pointer}
+.chart-selection:hover:not(:disabled){background:#e3ecd9;border-color:#b5c7ad}
+.interactive-chart{width:100%;min-height:180px}
+.scrub-chart{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y;cursor:crosshair;border-radius:8px}
+.scrub-chart:focus-visible{outline:2px solid #698f6e;outline-offset:5px}
+.chart-grid{stroke:#e5eadd;stroke-dasharray:4 5;stroke-width:1}
+.chart-axis{font-family:inherit;fill:#71816e;font-size:12px;font-variant-numeric:tabular-nums}
+.chart-zero{stroke:#c7d2c1;stroke-width:1}
+.chart-average{stroke-dasharray:5 5;stroke-width:1.5;opacity:.85}
+.chart-bar-track{fill:#f1f3eb}
+.chart-value-bar{opacity:.7;transition:opacity .12s}
+.chart-value-bar.is-selected{opacity:1}
+.chart-tabs{display:flex;width:fit-content;background:#edf1e8;border:1px solid #e3e9dc;border-radius:12px;padding:4px;gap:4px}
+.interactive-card>.chart-tabs{margin:18px auto 12px}
+.chart-tabs button{background:transparent;border:0;border-radius:9px;color:#74816e;padding:9px 17px;font-size:12px;cursor:pointer;white-space:nowrap}
+.chart-tabs button[aria-pressed=true]{background:#fff;color:#38583c;box-shadow:0 2px 6px #243c2010;font-weight:700}
+.chart-tabs button:focus-visible,.category-compare-row button:focus-visible{outline:2px solid #719778;outline-offset:3px}
+.chart-footnote{font-size:11px;color:var(--muted);line-height:1.8;margin:14px 0 0}
+.chart-empty{display:flex;align-items:center;justify-content:center;height:200px;color:var(--muted);font-size:13px;background:#f8faf5;border-radius:10px}
+.analysis-table-scroll{max-height:300px;overflow:auto}
+.analysis-table-scroll table{min-width:400px;width:100%;font-size:11px}
+.analysis-table-scroll th,.analysis-table-scroll td{padding:10px 8px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.analysis-table-scroll th:first-child,.analysis-table-scroll td:first-child{text-align:left}
+.analysis-breakdown-layout{grid-template-columns:minmax(260px,.8fr) minmax(0,1.6fr);align-items:start}
+.analysis-breakdown-layout>.panel{min-width:0;padding:24px}
+.analysis-breakdown-layout .donut-wrap{flex-direction:column;align-items:center}
+.analysis-breakdown-layout .donut-legend{width:100%;max-height:340px}
+.comparison-controls{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
+.comparison-navigation{display:flex;align-items:center;gap:8px}
+.comparison-navigation label{display:flex;align-items:center;gap:6px;font-size:10px}
+.comparison-navigation input{font-size:11px;padding:8px;max-width:143px}
+.comparison-navigation .ghost-button{padding:7px 10px;font-size:13px}
+.category-compare-row{display:grid;grid-template-columns:minmax(96px,1.2fr) repeat(3,minmax(78px,1fr));gap:10px;align-items:center;padding:17px 0;border-top:1px solid var(--line);font-size:12px;font-variant-numeric:tabular-nums}
+.category-compare-row>span,.category-compare-row>button{text-align:right}
+.category-compare-row>button{padding:0;background:transparent;border:0;color:var(--ink);cursor:pointer;overflow-wrap:anywhere;font:inherit}
+.category-compare-row>button:hover{color:var(--green);text-decoration:underline}
+.category-compare-row .compare-name{text-align:left;color:var(--green);font-weight:600}
+.category-compare-row small{display:block;font-size:10px;line-height:1.6;margin-top:5px;font-weight:400;color:var(--muted)}
+.category-compare-row .compare-change small{color:inherit;opacity:.85}
+.category-compare-head{margin-top:16px;font-size:10px;color:var(--muted)}
+.category-compare-head>span:first-child{text-align:left}
+.change-up{color:#b76c53}.change-down{color:#56845f}.change-flat{color:var(--muted)}
+@media(max-width:1250px){.interactive-charts{grid-template-columns:1fr}.analysis-breakdown-layout{grid-template-columns:1fr}.analysis-breakdown-layout .donut-wrap{flex-direction:row;align-items:center}.analysis-breakdown-layout .donut-legend{max-height:225px}}
+@media(max-width:760px){.interactive-card{padding:18px 14px}.interactive-card h2{font-size:18px}.interactive-chart{min-height:140px}.chart-readout{min-height:68px;display:block;margin:14px 0 6px}.chart-readout>.muted{display:block;margin-top:7px}.chart-selection{font-size:11px;padding:8px 10px}.chart-tabs button{padding:8px 14px;font-size:11px}.analysis-breakdown-layout>.panel{padding:20px 14px}.comparison-controls{gap:12px}.category-compare-row{grid-template-columns:minmax(72px,1.05fr) repeat(3,minmax(0,1fr));gap:6px;font-size:10px;padding:14px 0}.category-compare-row small{font-size:9px}.category-compare-head{font-size:9px}.comparison-navigation label{font-size:0}.comparison-navigation input{max-width:132px}.comparison-navigation{gap:5px}.analysis-breakdown-layout .donut-wrap{gap:14px}.analysis-breakdown-layout .donut{width:140px;height:140px}.analysis-breakdown-layout .donut>div{width:100px;height:100px}.chart-footnote{font-size:10px}.chart-axis{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.chart-value-bar{transition:none}}

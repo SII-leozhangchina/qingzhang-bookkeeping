@@ -1,0 +1,16 @@
+*
+!Dockerfile
+!server.mjs
+!server-auth.mjs
+!server-organizations.mjs
+!server-ledger-validate.mjs
+!ledger-store.mjs
+!localdev.mjs
+!server/
+!server/**
+!dist/
+!dist/**
+
+!cloud-edge/
+cloud-edge/**
+!cloud-edge/app.mjs

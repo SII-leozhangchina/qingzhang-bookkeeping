@@ -1,0 +1,29 @@
+/* The same controls and comparison rows appear in feature examples and the ledger. */
+.hidden{display:none!important}
+.qz-rule-choice{display:flex;align-items:end;gap:12px;flex-wrap:wrap;grid-column:1/-1;margin-top:10px}
+.qz-rule-choice label{display:grid;gap:7px;font-size:11px;font-weight:600;color:var(--qz-muted);min-width:0;flex:1}
+.qz-rule-choice select,.qz-rule-choice input{width:100%;min-width:0;max-width:100%;min-height:39px;font:12px var(--qz-ui-font);border:1px solid var(--qz-line);border-radius:var(--qz-control-radius);background:white;color:var(--qz-ink);padding:9px 11px}
+.qz-rule-choice .review-rule-keyword{min-width:180px}
+.qz-balance-choice{display:flex;gap:8px;margin:10px 0 0;width:100%}
+.qz-balance-choice label{position:relative;flex:1;cursor:pointer;min-width:0}
+.qz-balance-choice input{position:absolute;opacity:0}
+.qz-balance-choice span{display:block;padding:9px 10px;text-align:center;border:1px solid var(--qz-line);border-radius:var(--qz-control-radius);font:12px var(--qz-ui-font);color:var(--qz-muted);background:#fff}
+.qz-balance-choice input:checked+span{background:#e8f1e5;border-color:#8cb492;color:var(--qz-green)}
+.qz-balance-choice input:focus-visible+span{outline:3px solid #658e99;outline-offset:3px}
+.qz-comparison .category-compare-row{display:grid;grid-template-columns:minmax(96px,1.2fr) repeat(3,minmax(78px,1fr));gap:10px;align-items:center;padding:17px 0;border-top:1px solid var(--qz-line);font:12px var(--qz-ui-font);font-variant-numeric:tabular-nums}
+.qz-comparison .category-compare-row>span,.qz-comparison .category-compare-row>button{text-align:right}
+.qz-comparison .category-compare-row>button{padding:0;background:transparent;border:0;color:var(--qz-ink);cursor:pointer;overflow-wrap:anywhere;font:inherit}
+.qz-comparison .category-compare-row>button:hover{color:var(--qz-green);text-decoration:underline}
+.qz-comparison .category-compare-row .compare-name{text-align:left;color:var(--qz-green);font-weight:600}
+.qz-comparison .category-compare-row small{display:block;font-size:10px;line-height:1.6;margin-top:5px;font-weight:400;color:var(--qz-muted)}
+.qz-comparison .category-compare-row .compare-change small{color:inherit;opacity:.85}
+.qz-comparison .category-compare-head{margin-top:16px;font-size:10px;color:var(--qz-muted)}
+.qz-comparison .category-compare-head>span:first-child{text-align:left}
+.qz-comparison .change-up{color:#b76c53}.qz-comparison .change-down{color:#56845f}.qz-comparison .change-flat{color:var(--qz-muted)}
+.qz-comparison button:focus-visible{outline:2px solid #719778;outline-offset:3px}
+.qz-import-table{overflow:auto}.qz-import-table table{width:100%;border-collapse:collapse;min-width:400px}
+.qz-import-table th{font-size:10px;color:var(--qz-muted);font-weight:500;text-align:left;padding:12px 8px;border-bottom:1px solid var(--qz-line);white-space:nowrap}
+.qz-import-table td{font-size:11px;padding:14px 8px;border-bottom:1px solid #edf1e8;color:var(--qz-ink)}
+.qz-import-table th:nth-child(4),.qz-import-table td:nth-child(4){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qz-import-table td:last-child{white-space:nowrap;font-size:10px;color:var(--qz-muted)}
+@media(max-width:760px){.qz-comparison .category-compare-row{grid-template-columns:minmax(72px,1.05fr) repeat(3,minmax(0,1fr));gap:6px;font-size:10px;padding:14px 0}.qz-comparison .category-compare-row small{font-size:9px}.qz-comparison .category-compare-head{font-size:9px}}

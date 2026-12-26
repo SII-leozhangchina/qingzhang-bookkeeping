@@ -1,0 +1,242 @@
+/* Presentation-only Coffer alignment; business hooks remain in app.html. */
+.hz-root button.hz-nav__item,.hz-root button.hz-user{appearance:none;border:0;background:transparent;text-align:left;cursor:pointer;width:100%}
+.hz-root button.hz-nav__item:hover,.hz-root button.hz-nav__item.is-active,.hz-root button.hz-nav__item[aria-current="page"]{background:var(--surface-tint);color:var(--ink)}
+.hz-root button:focus-visible{outline:2px solid var(--tide);outline-offset:3px}
+.hz-main,.hz-page,.qz-view,.hz-pair>*{min-width:0}
+.qz-chart-options{font:500 13px/20px var(--font-sans);color:var(--ink-muted)}
+.qz-chart-options summary{cursor:pointer;width:fit-content;padding:4px 0}
+.qz-chart-options__body{display:flex;gap:12px;flex-wrap:wrap;align-items:end;padding:12px 0}
+#homeFlowStats{gap:18px!important;justify-content:space-between}
+#homeFlowStats>*{min-width:0}
+#homeFlowChart{min-width:0}
+#homeView .hz-pair{align-items:start}
+#homeView .hz-kpis .hz-card{min-width:0}
+@media(max-width:599px){
+.hz-page{padding-left:16px;padding-right:16px}
+.hz-top__end{gap:4px;min-width:0}.qz-storage{display:none}
+#homeFlowStats{gap:10px!important;flex-wrap:wrap}
+#homeFlowStats .figure{font-size:22px}
+.hz-seg{max-width:100%;flex-wrap:wrap}
+.qz-chart-options__body>.qz-field{max-width:100%}
+.hz-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.hz-root button.hz-me{appearance:none;border:0;background:transparent;text-align:left;cursor:pointer;width:100%}
+#homeFlowStats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important}
+#homeFlowStats .figure-lg{font-size:clamp(18px,1.75vw,28px);line-height:1.35;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;font-feature-settings:"zero" 0}
+.hz-kpi__value{font-feature-settings:"zero" 0}
+@media(max-width:599px){#homeFlowStats{grid-template-columns:repeat(3,minmax(0,1fr))}#homeFlowStats .figure-lg{font-size:17px}}
+/* Keep keyboard guidance available to assistive technology without a second
+   instructional paragraph changing the reference card's visual rhythm. */
+#homeFlowChart .qz-home-chart-note{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#homeFlowChart{container-type:inline-size}
+@container(max-width:470px){.qz-home-date-minor{display:none}}
+#homeFlowChart .qz-home-legend{margin-top:8px}
+/* Original TopBar: search at left, privacy / inbox / profile at right. */
+.hz-top.qz-topgap{justify-content:space-between;background:var(--ground)}
+.hz-top #storagePill,.hz-top #authUser,.hz-top #addBtn{display:none}
+.hz-top .qz-top-search{cursor:pointer;text-decoration:none;font:400 15px/20px var(--font-sans);color:var(--ink-muted)}
+.hz-top__end #amountsEye{order:1}.qz-top-inbox{order:2}.qz-top-profile{order:3}
+.qz-top-profile{display:flex;padding:4px;border-radius:50%;border:0;background:transparent;cursor:pointer}
+@media(max-width:599px){.hz-top .qz-top-search{display:none}}
+/* 窄屏顶栏：品牌 + 5 个必需入口（搜索/导入/金额隐私/收件箱/资料）保持 44x44
+   点击区。英文 wordmark 比中文宽约 60px：16px 内边距下英文整行约 396px、
+   中文约 337px，所以这里让本行按内容换行，而不是压缩入口。装得下时仍是
+   单行；装不下时品牌一行、入口一行。同一区间把内边距 16→8、行内间距收到
+   2px/4px，使中文在 320 即可单行（313px），英文在 373px 起单行。 */
+@media(max-width:399px){
+  .hz-top{flex-wrap:wrap;padding-inline:8px;gap:4px 2px}
+  .hz-top__brand{flex:none}
+  .hz-top__end{flex:none;gap:0}
+}
+/* —— Settings：展示密度 standard/simple（html.qz-view-simple，store.applySettings 维护） ——
+   简洁视图真实作用于渲染：放大根字号与正文行高、收紧卡片留白、加大交易行高，
+   与 settings 外观 tab 的「展示多少内容」选择一一对应（不只存偏好）。 */
+html.qz-view-simple { font-size: 17px; }
+html.qz-view-simple .hz-root { font-size: inherit; }
+html.qz-view-simple .hz-page { gap: 28px; }
+html.qz-view-simple .hz-card { padding: 22px; }
+html.qz-view-simple .hz-txn { min-height: 68px; }
+html.qz-view-simple .hz-txn__title { font-size: 17px; line-height: 26px; }
+html.qz-view-simple .hz-btn { min-height: 48px; }
+html.qz-view-simple .hz-field, html.qz-view-simple .hz-switchrow { gap: 12px; }
+@media(max-width:599px){
+  .hz-top [data-import]{padding-inline:10px;min-width:44px}
+  .hz-top [data-import] [data-i18n="top.import"]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+
+.qz-reference-toggle{display:block;margin-top:4px}
+.qz-mapping-entries{grid-column:1/-1;min-width:0}
+.qz-mapping-entry{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(180px,auto);align-items:center;gap:8px 18px;padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.qz-mapping-amount{font-variant-numeric:tabular-nums}
+.qz-mapping-choice,.qz-mapping-pager{display:flex;align-items:center;gap:8px}
+.qz-mapping-choice button{white-space:nowrap}
+.qz-mapping-pager{justify-content:center;padding-top:8px}
+@media(max-width:720px){.qz-mapping-entry{grid-template-columns:minmax(0,1fr) auto}.qz-mapping-choice{grid-column:1/-1}.qz-mapping-choice select{min-width:0;flex:1}}
+.qz-mapping-required{color:var(--danger,#b42318);font-weight:650;font-size:.875rem;margin:.3rem 0}
+.qz-final-mapping{border-top:1px solid var(--line);padding-top:12px}
+/* —— Home 页头与 Recent activity：长无空格邮箱/账户名折行 ——
+   根因在 bundle.css：.hz-txn 第三列 auto 按 max-content 计量，且
+   .hz-txn__sub 是 nowrap，长账户名会把第三列撑宽、整行超出视口。
+   这里只对 #homeView 收窄：第三列改 fit-content(50%) 且不再限定 599px
+   媒体条件（桌面有侧栏时卡片同样很窄）、sub 允许断行，金额保持 nowrap。
+   交易行仍是 <button class="hz-txn">，点击进详情不受影响。 */
+#homeView .hz-pagehead__text{min-width:0;max-width:100%}
+#homeView #homeTitle{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+/* 不限宽度：桌面侧栏下首页卡片也可能很窄（1123px 实测）。第三列按内容上限定，
+   宽卡仍由内容撑开，窄卡回落到布局宽度的 50%，sub 始终允许断行。 */
+#homeView .hz-txn{grid-template-columns:44px minmax(0,1fr) fit-content(50%)}
+#homeView .hz-txn__main,#homeView .hz-txn__meta,#homeView .hz-txn__end{min-width:0;max-width:100%}
+#homeView .hz-txn__meta{overflow-wrap:anywhere}
+#homeView .hz-txn__sub{white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+#homeView .hz-txn__end .hz-amount{white-space:nowrap}
+/* —— 分类图标编辑器（新建/编辑分类表单） ——
+   模式切换 + 图标库 221 项 + 自定义/上传面板 + 预览。约束：
+   - 所有容器 min-width:0，网格自适应列宽，移动端不产生横向溢出；
+   - 图标库按钮 44x44 触控目标，聚焦环与选中态清晰可辨；
+   - 只使用 hz token，不覆盖 bundle.css 的 .hz-i / .hz-seg 基础样式。 */
+.qz-iconfield{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:10px}
+.qz-iconfield legend{padding:0;margin-bottom:2px}
+.qz-iconfield__row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.qz-iconpreview{width:40px;height:40px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--surface-sunken)}
+.qz-iconpreview .hz-i{width:22px;height:22px}
+.qz-iconmodes{flex-wrap:wrap;max-width:100%;overflow:visible}
+.qz-iconmodes .hz-seg__item{min-height:36px;padding:0 12px;font-size:13px}
+.qz-icongrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;max-height:288px;overflow-y:auto;overflow-x:hidden;padding:4px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface-sunken);min-width:0;max-width:100%}
+.qz-icongrid__item{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;height:44px;padding:0;border:1px solid transparent;border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);cursor:pointer}
+.qz-icongrid__item:hover{background:var(--surface-tint);border-color:var(--line-strong)}
+.qz-icongrid__item.is-active,.qz-icongrid__item[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.qz-icongrid__item:focus-visible{outline:2px solid var(--tide);outline-offset:2px}
+.qz-icongrid__item .hz-i{width:20px;height:20px}
+.qz-icontext{max-width:100%;font-size:20px;line-height:28px;text-align:center}
+.qz-iconupload{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.qz-iconupload__file{max-width:100%;min-width:0;font:400 14px/20px var(--font-sans)}
+.qz-hint--error{color:var(--danger,#b42318)}
+.qz-ruleicon{display:inline-flex;align-items:center;margin-right:6px;vertical-align:middle;color:var(--ink-muted)}
+/* 分类 chips 内的自选图标：custom SVG / PNG img 与 .hz-i 同尺寸，不撑大 chip。 */
+.hz-chip > .hz-i{flex:none}
+@media(max-width:599px){
+  .qz-icongrid{grid-template-columns:repeat(auto-fill,minmax(40px,1fr));max-height:240px}
+  .qz-iconmodes{width:100%}
+  .qz-iconmodes .hz-seg__item{flex:1 1 auto;padding:0 8px}
+}
+/* —— 待核对「确认分类」提交中 / 成交淡出 ——
+   点击后只锁定被点的这张卡（其它卡保持可操作）：按钮 disabled + aria-busy，
+   文本换成同步中；同步期间只有按钮变中性灰，卡片本身保持完全不透明、不降饱和。
+   成交后约 220ms 淡出，随后由真实数据重画。prefers-reduced-motion 与
+   html.qz-reduce-motion 跳过动画（JS 侧直接移除卡片），这里只负责静态视觉。 */
+.qz-confirm-busy{display:inline-flex;align-items:center;gap:8px;cursor:progress}
+.qz-confirm-busy:disabled{opacity:1;cursor:progress}
+#cofferSave[aria-busy="true"]{opacity:1;cursor:progress}
+#cofferSave[aria-busy="true"]::before{content:""}
+#cofferSave[aria-busy="true"]::before,
+.qz-confirm-spinner{width:14px;height:14px;flex:none;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:qz-confirm-spin .7s linear infinite}
+@keyframes qz-confirm-spin{to{transform:rotate(360deg)}}
+/* 同步中的按钮：优先级需压过 bundle.css 的 .hz-btn:disabled(.45)、
+   .hz-btn--primary 品牌色和 :hover 的阴影/品牌色，:hover 时同样保持中性灰。
+   不参与 150ms 背景过渡，点击后立刻就是中性灰（同步中不该再看到品牌色）。 */
+.hz-btn.hz-btn--primary.qz-confirm-busy:disabled,
+.hz-btn.hz-btn--primary.qz-confirm-busy:disabled:hover,
+.hz-btn.hz-btn--primary.qz-confirm-busy:disabled:focus,
+.hz-btn.hz-btn--primary.qz-confirm-busy:disabled:active{background:var(--surface-tint);background:color-mix(in srgb,var(--ink) 16%,var(--surface));border-color:var(--line-strong);color:var(--ink);opacity:1;box-shadow:none;transform:none;transition:none;cursor:progress}
+/* 收到回执前卡片保持原样，只由按钮表达同步中。 */
+.hz-card.qz-card--syncing{opacity:1;filter:none}
+.hz-card.qz-card--leaving{opacity:0;transition:opacity 220ms ease;pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+  #cofferSave[aria-busy="true"]::before, .qz-confirm-spinner{animation:none}
+  .hz-card.qz-card--leaving{transition:none}
+}
+html.qz-reduce-motion #cofferSave[aria-busy="true"]::before,
+html.qz-reduce-motion .qz-confirm-spinner{animation:none}
+html.qz-reduce-motion .hz-card.qz-card--leaving{transition:none}
+/* —— 待核对「立即批量分类」预览：共用编辑器 foot 的作用域隐藏 ——
+   预览 DOM（#reviewBatchPreview）在 #editorForm 内时，foot 原生保存/取消
+   隐藏（同一 form 只留预览内「一起确认/只确认本笔/取消」三个按钮，消除
+   双提交/双取消）。纯 CSS 作用域：预览 DOM 移除（openEditor 重写
+   #editorFields / 关闭清空）后 foot 自动恢复——闭包 openEditor / askConfirm /
+   editAccount 与页面桥等所有打开路径天然安全，无需 JS 恢复共享按钮。 */
+#editorForm:has(#reviewBatchPreview) .hz-dialog__foot button[type="submit"],
+#editorForm:has(#reviewBatchPreview) .hz-dialog__foot button[data-close]{display:none}
+
+/* 规则输入与确认按钮避开底部导航及浮动记账键。 */
+@media (max-width:1023px){
+  body:has(#detailView:not([hidden]) [data-detail-review][aria-expanded="true"]) #fabAdd,
+  body:has(#reviewView:not([hidden]) [data-review-rule]:focus-within) #fabAdd,
+  body:has(#reviewView:not([hidden]) [data-review-keyword]:focus) #fabAdd{display:none}
+  #detailReviewForm [data-detail-confirm],#reviewBody [data-confirm]{scroll-margin-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+
+#helpView{max-width:52rem}
+.qz-help-search{display:flex;align-items:center;gap:12px}
+.qz-help-search input{flex:1;min-width:0}
+.qz-help-search button{min-height:44px}
+.hz-top .qz-agent-mobile{display:none}
+@media(max-width:1023px){
+  .hz-top .qz-agent-mobile{display:inline-flex;flex:none;padding-inline:10px;color:var(--agent)}
+  .hz-top .qz-agent-mobile[aria-current="page"]{background:var(--agent-soft)}
+}
+@media(max-width:599px){.hz-top.qz-topgap{flex-wrap:wrap}}
+.qz-agent{display:grid;gap:24px;max-width:920px;margin-inline:auto}
+.qz-agent h1,.qz-agent h2,.qz-agent p{margin:0}
+.qz-agent-head,.qz-agent-heading,.qz-agent-tools,.qz-agent-feedback{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.qz-agent-head{gap:14px}
+.qz-agent-tools{margin-left:auto}
+.qz-agent input[type="month"]{width:auto;max-width:100%;min-width:0}
+.qz-agent-card{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.qz-agent-questions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qz-agent-questions button{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;text-align:start;cursor:pointer;font:600 15px/1.45 var(--font-sans);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md)}
+.qz-agent-questions button>.hz-i:first-child{color:var(--agent)}
+.qz-agent-questions button>.hz-i:last-child{margin-inline-start:auto;color:var(--ink-muted)}
+.qz-agent-questions button:hover:enabled{background:var(--agent-soft)}
+.qz-agent-log:empty{display:none}
+.qz-agent-log .hz-msg{min-width:0}
+.qz-agent-log .hz-msg>div{min-width:0}
+.qz-agent-message{white-space:pre-wrap;overflow-wrap:anywhere}
+.qz-agent-log .hz-textbtn{margin-top:8px}
+.qz-agent .hz-agentbar{border-radius:var(--radius-lg);padding:8px 8px 8px 14px}
+.qz-agent .hz-agentbar textarea{flex:1;min-width:0;resize:vertical;min-height:44px;max-height:12em;border:0;background:transparent;color:var(--ink);font:inherit}
+.qz-agent .hz-agentbar textarea:focus{outline:0}
+.qz-agent .hz-agentbar:has(textarea:disabled){background:var(--surface-sunken)}
+.qz-agent .hz-btn:disabled,.qz-agent-questions button:disabled{opacity:.58;cursor:default}
+.qz-agent-feedback{color:var(--danger)}
+@media(max-width:659px){
+  .qz-agent{gap:18px}
+  .qz-agent-questions{grid-template-columns:1fr}
+  .qz-agent-questions button{min-height:44px}
+}
+.qz-help-topics.hz-card{padding:0 18px}
+.qz-help-topics details+details{border-top:1px solid var(--line)}
+.qz-help-topics summary{display:grid;grid-template-columns:20px minmax(0,1fr) 20px;align-items:center;gap:12px;min-height:58px;padding:10px 2px;cursor:pointer;list-style:none;font-weight:600}
+.qz-help-topics summary::-webkit-details-marker{display:none}
+.qz-help-topics summary .hz-i{width:20px;height:20px;color:var(--tide)}
+.qz-help-topics summary .hz-i:last-child{color:var(--ink-muted)}
+.qz-help-topics details[open] summary .hz-i:last-child{transform:rotate(180deg)}
+.qz-help-topics :is(summary,a):focus-visible{outline:2px solid var(--tide);outline-offset:2px}
+.qz-help-answer{padding:0 2px 12px 34px}
+.qz-help-answer ol{margin:0;padding-inline-start:1.4em;line-height:1.65}
+.qz-help-answer li+li{margin-top:4px}
+.qz-help-answer a{min-height:44px;margin-top:4px}
+@media(max-width:439px){.hz-tabbar__item{min-width:0;padding-inline:0;overflow-wrap:anywhere}}
+
+@media (prefers-reduced-motion:no-preference){
+  html:not(.qz-reduce-motion) .qz-flow-changed{animation:qz-flow-update 140ms ease-out}
+}
+@keyframes qz-flow-update{from{opacity:.78}to{opacity:1}}
+
+@media (prefers-reduced-motion:no-preference){
+  html:not(.qz-reduce-motion) .qz-scrim:not([hidden]){
+    animation:qz-scrim-in 110ms ease-out;
+  }
+  html:not(.qz-reduce-motion) .qz-scrim:not([hidden]) .hz-dialog{
+    --dialog-entry-offset:4px;
+    animation:qz-dialog-enter 160ms cubic-bezier(.2,.7,.2,1);
+  }
+}
+@media (max-width:600px) and (prefers-reduced-motion:no-preference){
+  html:not(.qz-reduce-motion) .qz-scrim:not([hidden]) .hz-dialog{--dialog-entry-offset:10px}
+}
+@keyframes qz-scrim-in{from{opacity:.65}to{opacity:1}}
+@keyframes qz-dialog-enter{from{opacity:.75;transform:translateY(var(--dialog-entry-offset))}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.qz-reduce-motion) #cofferImportsPanel:not([hidden]) { animation: hz-fadeup 120ms ease-out; }
+}

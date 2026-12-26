@@ -1,0 +1,8 @@
+.export-card{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#e7f0e5;border:1px solid #d8e6d5;border-radius:14px;padding:17px 20px;margin-bottom:17px}
+.export-card strong{font-size:13px}
+.export-card p{font-size:11px;line-height:1.7;color:#708674;margin:5px 0 0;max-width:760px}
+.export-card button{flex-shrink:0}
+.import-help{font-size:11px;line-height:1.7;color:#849487;margin:14px 0 0}
+.import-help a{color:#426d4d}
+.bar-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){.export-card{display:block}.export-card button{margin-top:12px;width:100%}}

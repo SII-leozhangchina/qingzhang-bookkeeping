@@ -1,0 +1,13 @@
+{
+  "name": "qingzhang-bookkeeping",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "demo": "node scripts/demo.mjs"
+  },
+  "license": "Apache-2.0"
+}
