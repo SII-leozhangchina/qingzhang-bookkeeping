@@ -1,0 +1,112 @@
+/* dist/qz/qz.css — small additions to the Coffer Horizon bundle for 清账 / Qingzhang,
+   shared by the public pages and the app. Tokens only; no new colours. */
+
+@import url("./fonts-sc.css");
+
+:root {
+  --font-display: "Fraunces", "Noto Serif SC", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Noto Sans SC", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+/* Chinese: avoid faux-italic and keep CJK punctuation tidy. */
+html[lang^="zh"] body { line-break: strict; word-break: normal; }
+html[lang^="zh"] em, html[lang^="zh"] i:not([class]) { font-style: normal; }
+
+html, body { margin: 0; padding: 0; }
+body { background: var(--ground); color: var(--ink); font-family: var(--font-sans); }
+[hidden] { display: none !important; }
+
+/* Bilingual public pages: both languages are in the HTML; show one. */
+html:not([data-lang="zh"]) [data-l="zh"],
+html[data-lang="zh"] [data-l="en"] { display: none !important; }
+
+/* Text size (Settings › Display): the type scale is in px, so zoom the page. */
+html { --qz-scale: 1; }
+html.qz-text-large { --qz-scale: 1.1; }
+html.qz-text-xl { --qz-scale: 1.25; }
+body { zoom: var(--qz-scale); }
+
+/* Reduce motion (Settings › Display), on top of the bundle's media query. */
+html.qz-reduce-motion *, html.qz-reduce-motion *::before, html.qz-reduce-motion *::after {
+  animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important; scroll-behavior: auto !important;
+}
+
+/* Money is masked at formatting time. Keep editable numbers private until focused. */
+html.qz-amounts-hidden input[inputmode="decimal"]:not(:focus):not(:placeholder-shown) {
+  -webkit-text-security: disc;
+  color: transparent;
+  text-shadow: none;
+  --mask-dot: radial-gradient(circle, var(--ink-muted) 2px, transparent 2.5px);
+  background-image: var(--mask-dot), var(--mask-dot), var(--mask-dot), var(--mask-dot);
+  background-size: 8px 12px;
+  background-repeat: no-repeat;
+  background-position: 12px center, 20px center, 28px center, 36px center;
+}
+html.qz-amounts-hidden input[inputmode="decimal"]:not(:focus)::placeholder { color: transparent; }
+
+/* Modal plumbing (the bundle's .hz-scrim is absolute; dialogs here are page-level). */
+html.qz-modal-open body { overflow: hidden; }
+.qz-scrim { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--scrim); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: qz-fade .16s cubic-bezier(.2,.7,.2,1) both; }
+.qz-scrim .hz-dialog { max-height: calc(100vh - 48px); overflow: auto; background-color: var(--surface); animation: hz-fadeup .2s cubic-bezier(.2,.7,.2,1) both; }
+.qz-scrim--wide .hz-dialog { width: min(760px, 100%); }
+.qz-dialog__body { display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 600px) {
+  .qz-scrim { align-items: flex-end; padding: 0; }
+  .qz-scrim .hz-dialog { width: 100%; max-height: 92vh; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+}
+@keyframes qz-fade { from { opacity: 0 } to { opacity: 1 } }
+
+/* Toasts: bottom centre, above the phone tab bar. */
+.qz-toastwrap { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 70; display: flex; flex-direction: column; gap: 10px; align-items: center; pointer-events: none; background: transparent; width: max-content; max-width: calc(100vw - 32px); }
+.qz-toastwrap .hz-toast { pointer-events: auto; animation: hz-fadeup .3s cubic-bezier(.2,.7,.2,1) both; }
+@media (max-width: 600px) { .qz-toastwrap { bottom: 100px; } }
+
+/* Layout helpers. */
+.qz-bare { min-height: 100vh; background: var(--ground); }
+.qz-center { display: flex; align-items: center; justify-content: center; padding: 24px; }
+.qz-form { display: flex; flex-direction: column; gap: 18px; }
+.qz-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.qz-grow { flex: 1 1 auto; min-width: 0; }
+.qz-skeleton { display: flex; flex-direction: column; gap: 12px; }
+.qz-empty-mark { width: 40px; height: 40px; color: var(--tide); }
+.qz-boot { min-height: 100vh; padding: 48px 24px; }
+
+/* Skip link becomes visible on focus. */
+.qz-skip { position: absolute; left: 12px; top: -60px; z-index: 80; }
+.qz-skip:focus { top: 12px; }
+
+/* Keep long words and numbers inside cards and rows. */
+.hz-txn__title, .hz-li__title { overflow-wrap: anywhere; }
+.hz-pagehead__text, .hz-txn__main, .hz-li__main { min-width: 0; }
+
+/* Charts (dist/qz/app/charts.js): plot + left axis, labels row, legend, tooltip. */
+.qz-chart__plot { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; }
+.qz-chart__axis { display: flex; flex-direction: column; justify-content: space-between; height: var(--qz-chart-h, 200px); font: 500 12px/14px var(--font-sans); color: var(--ink-muted); text-align: right; padding: 4px 0; }
+.qz-chart__area { position: relative; height: var(--qz-chart-h, 200px); outline-offset: 4px; border-radius: var(--radius-md); touch-action: pan-y; cursor: crosshair; }
+.qz-chart__area:focus-visible { outline: 2px solid var(--tide); }
+.qz-chart__area svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.qz-chart__cross { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 4 4; }
+.qz-chart__end { position: absolute; right: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2.5px solid; pointer-events: none; }
+.qz-chart__labels { display: flex; justify-content: space-between; padding-left: 54px; margin-top: 6px; font: 500 12px/16px var(--font-sans); color: var(--ink-muted); gap: 4px; }
+.qz-chart__labels span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qz-chart__legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; font: 500 13px/18px var(--font-sans); color: var(--ink); }
+.qz-chart__legend span { display: inline-flex; align-items: center; gap: 6px; }
+.qz-chart__legend i, .qz-chart__tip i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.qz-chart__tip { position: absolute; top: 0; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-md); font: 500 12px/17px var(--font-sans); color: var(--ink); white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+.qz-chart__tip span { display: flex; align-items: center; gap: 6px; }
+.qz-columns__plot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; height: var(--qz-chart-h, 180px); padding-left: 54px; border-bottom: 1px solid var(--line); }
+.qz-columns__group { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 2px; height: 100%; }
+.qz-columns__bar { width: min(18px, 40%); min-height: 2px; border-radius: 4px 4px 0 0; }
+
+/* Segmented control built from radios (keyboard + forms friendly). */
+.hz-seg label { display: inline-flex; position: relative; }
+.hz-seg--block label { flex: 1; }
+.hz-seg--block label .hz-seg__item { width: 100%; }
+.hz-seg input[type="radio"] { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.hz-seg input[type="radio"]:checked + .hz-seg__item { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+.hz-seg input[type="radio"]:focus-visible + .hz-seg__item { outline: 2px solid var(--tide); outline-offset: 2px; }
+/* Page titles receive focus on navigation (screen readers); no ring for that. */
+h1[tabindex="-1"]:focus, [id="qz-page-title"]:focus { outline: none; }
+.qz-small-amount { font-size: 15px; }
+/* Charts are their own positioning context, so the screen-reader table never widens the page. */
+.qz-chart, .qz-columns { position: relative; max-width: 100%; }

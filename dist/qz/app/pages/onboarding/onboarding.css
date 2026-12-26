@@ -1,0 +1,125 @@
+.qz-onboard-heading,
+.qz-onboard-choices,
+.qz-onboard-gap,
+.qz-onboard-preview,
+.qz-onboard-profile,
+.qz-onboard-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qz-onboard-heading {
+  max-width: 680px;
+}
+
+.qz-onboard-wide {
+  max-width: 1080px;
+}
+
+.qz-onboard-pair,
+.qz-onboard-regions,
+.qz-onboard-ways,
+.qz-onboard-apps,
+.qz-onboard-themes {
+  display: grid;
+  gap: 16px;
+}
+
+.qz-onboard-pair {
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+  align-items: start;
+  gap: 40px;
+}
+
+.qz-onboard-regions { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.qz-onboard-ways { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+.qz-onboard-apps { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+.qz-onboard-themes { grid-template-columns: repeat(auto-fit, minmax(min(98px, 100%), 1fr)); gap: 8px; }
+.qz-onboard-sections { gap: 24px; }
+
+.qz-onboard-choice:has(input:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.qz-onboard-choice:has(input:checked) .hz-choice__mark {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.qz-onboard-choice:has(input:checked) .hz-choice__mark::after {
+  content: "";
+  width: 11px;
+  height: 6px;
+  border: 2.5px solid var(--on-brand);
+  border-top: 0;
+  border-right: 0;
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+.qz-onboard-region-sample,
+.qz-onboard-preview-heading,
+.qz-onboard-preview-actions,
+.qz-onboard-agent-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qz-onboard-region-sample { gap: 24px; flex-wrap: wrap; align-items: baseline; }
+.qz-onboard-preview-heading { justify-content: space-between; }
+.qz-onboard-preview-actions { flex-wrap: wrap; }
+.qz-onboard-agent-heading { align-items: flex-start; }
+.qz-onboard-profile { flex: 1; min-width: 0; gap: 2px; }
+.qz-onboard-profile .heading, .qz-onboard-preview-heading .title-sm { overflow-wrap: anywhere; }
+
+.qz-onboard-theme { flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px; }
+.qz-onboard-swatch { display: flex; gap: 4px; width: 100%; height: 42px; padding: 6px; border-radius: 10px; border: 1px solid var(--line); background: var(--ground); }
+.qz-onboard-swatch > span { flex: 1; border-radius: 6px; background: var(--surface); }
+.qz-onboard-swatch > span:last-child { flex: 0 0 30%; background: var(--brand); }
+
+.qz-onboard-home-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--ground);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+  overflow-wrap: anywhere;
+}
+
+.qz-onboard-home-preview[data-preview-size="large"] { zoom: 1.1; }
+.qz-onboard-home-preview[data-preview-size="xl"] { zoom: 1.25; }
+.qz-onboard-home-preview .hz-kpi__value { white-space: normal; }
+.qz-onboard-privacy { padding: 4px 22px; }
+.qz-onboard-privacy .hz-switchrow { border-bottom: 1px solid var(--line); }
+.qz-onboard-privacy .hz-switchrow:last-child { border-bottom: 0; }
+[data-onboard-step] .hz-range { height: 44px; }
+[data-onboard-step] .hz-seg { flex-wrap: wrap; }
+[data-onboard-step] .hz-seg__item { min-height: 44px; }
+
+.qz-onboard-done {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  padding: clamp(72px, 16vh, 140px) 24px 64px;
+  text-align: center;
+}
+
+.qz-onboard-landscape { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% bottom; }
+.qz-onboard-done-content { display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 640px; margin-inline: auto; color: var(--ink); overflow-wrap: anywhere; }
+.qz-onboard-done-content .qz-onboard-preview-actions { justify-content: center; }
+
+@media (min-width: 900px) {
+  .qz-onboard-preview { position: sticky; top: 24px; }
+}
+
+@media (max-width: 480px) {
+  .qz-onboard-agent-heading { gap: 8px; flex-direction: column; }
+  .qz-onboard-privacy { padding-inline: 14px; }
+}

@@ -1,0 +1,108 @@
+/* money-b slice (accounts, categories, review, budgets, reports, flows): only what bundle.css lacks. */
+[data-form-error][hidden], [data-entry-error][hidden], [data-keyword-field][hidden], [data-card-field][hidden], [data-repay-fields][hidden] { display: none !important; }
+
+/* Dialog form: two fields side by side, stacked on phones. */
+.qz-mb-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; align-items: start; }
+
+/* Accounts table. */
+.qz-mb-tablewrap .hz-table td, .qz-mb-tablewrap .hz-table th { vertical-align: middle; }
+.qz-mb-tablewrap a:focus-visible { outline: 2px solid var(--tide); outline-offset: 2px; border-radius: 4px; }
+
+/* The review actions stack before their labels can push the card sideways. */
+.qz-rule-actions { display: flex; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.qz-rule-actions .hz-btn { white-space: normal; padding-block: 8px; }
+@container ledger (max-width: 350px) {
+  .qz-rule-actions, .qz-rule-actions .hz-btn { width: 100%; }
+}
+
+/* Categories: mapping rows. */
+.qz-mb-maprow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; gap: 12px 16px; align-items: end; padding: 12px 0; border-top: 1px solid var(--line); }
+@media (max-width: 600px) { .qz-mb-maprow { grid-template-columns: 1fr; align-items: stretch; } }
+.qz-mb-budrow .hz-btn--icon { min-width: 44px; min-height: 44px; }
+
+/* Review queue cards. */
+.qz-mb-review { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; }
+.qz-mb-review__row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+.qz-mb-review__info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 240px; }
+.qz-mb-review__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 10px; align-items: end; flex: 2 1 380px; min-width: 0; }
+.qz-mb-review__end { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin-left: auto; }
+@container ledger (max-width: 620px) { .qz-mb-review__end { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; width: 100%; } }
+.qz-mb-raw { display: grid; grid-template-columns: minmax(90px, auto) 1fr; gap: 4px 12px; margin: 8px 0 0; }
+.qz-mb-raw dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Budgets: one row per category plan. */
+.qz-mb-budrow { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 22px; border-top: 1px solid var(--line); }
+@media (max-width: 600px) { .qz-mb-budrow { padding: 12px 16px; gap: 10px; grid-template-columns: 40px minmax(0, 1fr); } .qz-mb-budrow > :last-child { grid-column: 2; justify-self: end; } }
+
+/* Reports: category bar labels are links; custom date range form. */
+.qz-mb-barlink { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.qz-mb-barlink:hover { text-decoration-color: currentColor; }
+.qz-mb-custom { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.qz-mb-custom .hz-field { flex: 1 1 180px; }
+
+/* Money flows: column captions over the SVG, and the three tables. */
+.qz-mb-sankey__cols { display: grid; grid-template-columns: 430fr 470fr 340fr; font: 600 12px/16px var(--font-sans); color: var(--ink-muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+.qz-mb-flowtables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px; }
+.qz-mb-flowtable { display: flex; flex-direction: column; gap: 8px; min-width: 0; overflow-x: auto; }
+.qz-mb-flowtable .hz-table { width: 100%; }
+
+/* charts.js puts a visually hidden data table after each chart; a table cannot shrink to 1px,
+   so keep it inside the chart box (otherwise a right-hand chart widens the page). */
+.qz-mb-chartbox { position: relative; overflow: hidden; }
+
+/* Row headers in data tables read as ordinary cells (bundle styles every th as a column head). */
+.hz-table tbody th.qz-mb-rowhead { padding: 14px 16px; border-top: 1px solid var(--line); vertical-align: middle; background: transparent; color: var(--ink); font: 500 15px/22px var(--font-sans); white-space: normal; overflow-wrap: anywhere; }
+.hz-table--compact tbody th.qz-mb-rowhead { padding: 9px 12px; font-size: 14px; }
+.qz-mb-flowtable--wide { grid-column: 1 / -1; }
+
+/* At phone widths, keep the amount beside the category and its change below. */
+.qz-change-label { display: none; }
+[aria-labelledby="rep-where-h"] { container: spending / inline-size; }
+@container spending (max-width: 410px) {
+  .qz-spending, .qz-spending :is(thead,tbody) { display: block; }
+  .qz-spending tr { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); }
+  .qz-spending tr :is(th,td), .qz-spending tbody th.qz-mb-rowhead {
+    min-width: 0; padding: 10px 4px; white-space: normal; overflow-wrap: anywhere;
+  }
+  .qz-spending .hz-hide-phone, .qz-spending thead th:last-child { display: none; }
+  .qz-spending tbody td:last-child {
+    grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 2px 8px; justify-content: flex-end;
+    padding-top: 0; border: 0; color: var(--ink-muted); font-size: var(--qz-note);
+  }
+  .qz-spending .qz-change-label { display: inline; margin-right: auto; }
+  .qz-spending tbody td:last-child .small { font-size: inherit; }
+}
+
+/* Categories: a hidden category's chip reads as off. */
+.qz-mb-chip--hidden { color: var(--ink-muted); border-style: dashed; }
+
+/* Budgets: "of ¥8,000" is the plan button; quiet like the design's muted text, underlined so it reads as tappable. */
+.hz-textbtn.qz-mb-planbtn { color: var(--ink-muted); font-weight: 400; font-size: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.hz-textbtn.qz-mb-planbtn:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+/* Reports: period-over-period category movers and recurring commitments */
+.qz-mb-movers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; }
+.qz-mb-moverlist { display: flex; flex-direction: column; gap: 8px; }
+.qz-mb-mover { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-top: 8px; border-top: 1px solid var(--line); min-width: 0; }
+.qz-mb-mover:first-of-type { border-top: 0; padding-top: 0; }
+.qz-mb-mover__left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.qz-mb-mover__right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; text-align: right; }
+.qz-mb-recrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); min-width: 0; }
+.qz-mb-recrow:first-child { border-top: 0; padding-top: 0; }
+.qz-mb-recrow__main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.qz-mb-recrow__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.qz-mb-recrow__name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qz-mb-recrow__end { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+#rep-recurring { container: recurring / inline-size }
+@container recurring (max-width:375px) {
+  .qz-mb-recrow { align-items:stretch; flex-direction:column; gap:6px }
+  .qz-mb-recrow__end { justify-content:space-between; flex-wrap:wrap }
+  .qz-mb-recrow__text,.qz-mb-recrow__end .qz-amount { white-space:normal; overflow-wrap:anywhere }
+}
+
+@container ledger (max-width:350px) {
+  [aria-labelledby="rep-big-h"] .hz-txn { display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px }
+  [aria-labelledby="rep-big-h"] .hz-txn__end { grid-column:2; align-items:flex-start }
+  [aria-labelledby="rep-big-h"] .hz-txn__meta { white-space:normal; overflow-wrap:anywhere }
+}

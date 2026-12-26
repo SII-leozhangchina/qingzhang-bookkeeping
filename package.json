@@ -1,0 +1,13 @@
+{
+  "name": "qingzhang-bookkeeping-macos",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "init:mac": "node scripts/init.mjs",
+    "start": "node server.mjs"
+  },
+  "license": "Apache-2.0"
+}

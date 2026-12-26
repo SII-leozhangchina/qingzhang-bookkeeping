@@ -1,0 +1,27 @@
+{
+  "id": "/app/",
+  "name": "清账 · Qingzhang",
+  "short_name": "清账",
+  "description": "清账 macOS 本机账本 · Local bookkeeping for macOS",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/app/home?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#f9f5ed",
+  "theme_color": "#002b36",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "/qz/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/qz/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/qz/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/hz/assets/coffer-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Add an entry · 记一笔", "short_name": "Add · 记一笔", "url": "/app/new?source=pwa", "icons": [{ "src": "/qz/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Inbox · 收件箱", "short_name": "Inbox · 收件箱", "url": "/app/inbox?source=pwa", "icons": [{ "src": "/qz/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Scan a receipt · 扫描小票", "short_name": "Scan · 扫描", "url": "/app/scan?source=pwa", "icons": [{ "src": "/qz/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

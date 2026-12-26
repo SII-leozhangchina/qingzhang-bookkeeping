@@ -1,0 +1,10 @@
+import { t, register } from '../../../shared/i18n.js';
+import { html, raw } from '../../ui.js';
+import { currencyCodes, currencyName } from '../together/_together-shared.js';
+import strings from './config.i18n.js';
+register(strings);
+export const numberField = (name, key, value, extra = '') => html`<label class="hz-field"><span class="hz-label">${t(`communityConfig.${key}`)}</span><input class="hz-input" name="${name}" type="number" min="0" step="0.01" inputmode="decimal" value="${value}" ${extra ? raw(extra) : ''}></label>`;
+export const aboutFields = (v, { name = false } = {}) => html`${name ? html`<label class="hz-field"><span class="hz-label">${t('communityConfig.name')}</span><input class="hz-input" name="name" maxlength="60" required value="${v.name}" autocomplete="off"></label>` : ''}<label class="hz-field"><span class="hz-label">${t('communityConfig.currency')}</span><select class="hz-select" name="currency" required>${[...new Set([v.currency, ...currencyCodes()])].filter(Boolean).map(code => html`<option value="${code}" ${code === v.currency ? raw('selected') : ''}>${currencyName(code)}</option>`)}</select><span class="hz-hint">${t('communityConfig.locked')}</span></label><label class="hz-field"><span class="hz-label">${t('communityConfig.description')}</span><textarea class="hz-textarea" name="description" rows="2" maxlength="280">${v.description}</textarea></label>`;
+export const ruleFields = v => html`${numberField('one', 'one', v.one)}${numberField('two', 'two', v.two)}<p class="hz-hint">${t('communityConfig.rulesHint')}</p>`;
+export const publicField = v => html`<label class="hz-switchrow"><span class="hz-switchrow__text"><span class="label">${t('communityConfig.public')}</span><span class="small hz-muted">${t('communityConfig.publicHint')}</span></span><input class="hz-switch" name="public" type="checkbox" ${v.public ? raw('checked') : ''}></label>`;
+export const settingsValues = s => ({ currency: s.currency, description: s.description, one: s.rules.anyOneUpTo, two: s.rules.twoTreasurersUpTo, dues: s.dues.amount, student: s.dues.studentAmount, day: s.dues.dueDay, opening: s.openingBalance, public: s.public.enabled });

@@ -1,0 +1,17 @@
+PDF.js 5.6.205 — official pdfjs-dist legacy build
+
+pdf.min.js: legacy/build/pdf.min.mjs
+pdf.worker.min.js: legacy/build/pdf.worker.min.mjs
+License: PDFJS-LICENSE.txt (Apache-2.0)
+
+Both files must come from the same release's legacy/build directory.
+The ordinary build relies on newer native browser APIs, including
+Promise.withResolvers, Promise.try and Map.getOrInsertComputed.
+The legacy build supplies compatibility implementations in both realms.
+Do not replace these with the ordinary build when updating PDF.js.
+
+2026-10-23 validation: Safari parsed a synthetic text PDF with this pair
+while Promise.withResolvers, Promise.try and Map.getOrInsertComputed were
+unavailable in the page. The original ordinary build failed that case.
+This reproduces a compatibility defect, not the remote user's exact
+Safari version (which was unavailable).

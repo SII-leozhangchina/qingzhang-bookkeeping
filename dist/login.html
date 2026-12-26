@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9f5ed">
+<title>Log in · Qingzhang</title>
+<meta name="qz-title-zh" content="登录 · 清账">
+<meta name="description" content="Open your books in Qingzhang." data-zh-content="登录并打开你的清账账本。">
+<link rel="canonical" href="/login">
+<link rel="alternate" hreflang="en" href="/login?lang=en">
+<link rel="alternate" hreflang="zh-Hans" href="/login?lang=zh">
+<link rel="alternate" hreflang="x-default" href="/login">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/hz/assets/coffer-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/qz/icons/apple-touch-icon.png">
+<script>/* qz-head v1: language, theme, text size, motion and hidden amounts before first paint */(function(d){var s=null;try{s=window.localStorage}catch(e){}function g(k){try{return s&&s.getItem(k)}catch(e){return null}}var q=new URLSearchParams(location.search).get('lang');var c=(q||g('qz.lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase();var l=c.indexOf('zh')===0?'zh':'en';var r=d.documentElement;r.lang=l==='zh'?'zh-CN':'en';r.setAttribute('data-lang',l);var t=g('qz.theme')||'system';if(t==='system'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}r.setAttribute('data-theme',t);var z=g('qz.textSize');if(z==='large'||z==='xl'){r.classList.add('qz-text-'+z)}if(g('qz.reduceMotion')==='1'){r.classList.add('qz-reduce-motion')}r.classList.add('qz-js');if(g('qz.hideAmounts')==='1'){r.classList.add('qz-amounts-hidden')}})(document);</script>
+<link rel="stylesheet" href="/hz/tokens.css">
+<link rel="stylesheet" href="/hz/bundle.css">
+<link rel="stylesheet" href="/qz/qz.css">
+<link rel="stylesheet" href="/qz/site/site.css">
+<link rel="stylesheet" href="/qz/auth/auth.css">
+<script type="module" src="/qz/site/site.js"></script>
+</head>
+<body>
+<div class="hz-root hz-auth">
+  <a class="hz-btn hz-btn--secondary qz-skip" href="#main"><span data-l="en">Skip to main content</span><span data-l="zh">跳到主要内容</span></a>
+  <div class="hz-auth__art">
+    <img src="/hz/assets/horizon-dusk.jpg" alt="" style="object-position:50% 100%">
+    <p class="title-sm" style="max-width:440px;color:#f2f7f6;font-size:28px;line-height:34px"><span data-l="en">Welcome back. Your books are where you left them.</span><span data-l="zh">欢迎回来。你的账本一直在这里。</span></p>
+  </div>
+  <main class="hz-auth__panel" id="main" tabindex="-1">
+    <div class="hz-auth__form" data-auth-page="login">
+      <a class="qz-auth-brand" href="/" aria-label="Qingzhang home" data-zh-aria-label="清账首页"><img class="hz-mark" src="/hz/assets/coffer-mark.svg" alt="" width="28" height="28"><span class="hz-wordmark"><span data-l="en">Qingzhang</span><span data-l="zh">清账</span></span></a>
+      <h1 class="headline"><span data-l="zh">打开本机账本</span><span data-l="en">Open your local books</span></h1>
+      <p class="hz-muted"><span data-l="zh">将使用当前 Mac 用户绑定的账号。如需切换账本，请切换 Mac 用户。</span><span data-l="en">Your Mac login determines which books you can open.</span></p>
+      <a id="continue" class="hz-btn hz-btn--primary hz-btn--block" href="/app/"><span data-l="zh">继续</span><span data-l="en">Continue</span></a>
+    </div>
+  </main>
+</div>
+
+<script type="module" src="/qz/auth/auth.js"></script>
+</body>
+</html>

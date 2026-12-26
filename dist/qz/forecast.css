@@ -1,0 +1,115 @@
+/* Cash plans use the same calendar, book type and colour semantics as activity. */
+#qz-side { overflow-y:auto; scrollbar-width:thin }
+#qz-side > * { flex-shrink:0 }
+.fc-page, .fc-widget, .fc-summary, .fc-month, .fc-plans, .fc-agenda { display:flex; flex-direction:column; gap:16px; min-width:0; overflow-wrap:anywhere }
+.fc-page { gap:var(--space); container:plans / inline-size }
+.fc-widget,.fc-page .hz-card { padding:clamp(15px,2vw,24px) }
+.fc-widget { gap:12px }
+.fc-between,.fc-cluster,.fc-check,.fc-row,.fc-link,.fc-mode,.fc-key,.fc-key span { display:flex; align-items:center; gap:8px; min-width:0 }
+.fc-between { justify-content:space-between; flex-wrap:wrap; gap:12px }
+.fc-cluster,.fc-key,.fc-mode { flex-wrap:wrap }
+.fc-page .hz-select { width:auto; max-width:100%; min-width:0; font-size:var(--qz-control-size,14px) }
+.fc-actions #fc-scope { max-width:min(100%,22em) }
+.fc-page p,.fc-widget p { margin:0 }
+.fc-summary { gap:14px }
+.fc-summary details { max-width:100%; color:var(--ink-muted); font-size:.9em }
+.fc-summary summary { cursor:pointer; color:var(--tide); font-weight:600 }
+.fc-summary details p { margin-top:8px; max-width:75ch }
+.fc-check { cursor:pointer; font-size:.93em }
+.fc-check input { width:17px; height:17px; flex:none; accent-color:var(--tide) }
+.fc-warning { color:var(--danger); font-size:.93em }
+.fc-link { text-decoration:none; color:var(--tide); font-size:.93em; flex-wrap:wrap }
+.fc-link .qz-amount { margin-left:auto }
+.fc-link:is(a):hover,.fc-desc a:hover { text-decoration:underline }
+.fc-figures { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px }
+.fc-figures > div { display:grid; align-content:start; gap:6px }
+.fc-figures strong { font-size:clamp(1.02em,1.8cqi,1.35em); line-height:1.35; font-variant-numeric:tabular-nums }
+.fc-figures > div:last-child strong { color:var(--tide) }
+.fc-page .qz-amount,.fc-widget .qz-amount { white-space:normal; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+.fc-plot { position:relative; padding-top:6px }
+.fc-plot svg { display:block; width:100%; height:90px }
+.fc-plot input { width:100%; cursor:ew-resize; accent-color:var(--tide); margin:0; height:22px }
+.fc-plot output { font-weight:650; color:var(--ink); font-variant-numeric:tabular-nums }
+.fc-calendar { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(330px,1fr); gap:var(--space) }
+.fc-month { align-self:start }
+.fc-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; text-align:center }
+.fc-grid > span { padding:4px 0; font-weight:500 }
+.fc-day { display:grid; grid-template-rows:auto 9px auto; gap:4px; justify-items:center; padding:8px 2px; border-radius:10px; min-height:74px; color:var(--ink); background:var(--surface); border:1px solid var(--line); cursor:pointer; font:inherit; font-variant-numeric:tabular-nums }
+.fc-day:hover { background:var(--surface-sunken) }
+.fc-day[aria-current] { border-color:var(--tide); font-weight:700 }
+.fc-day[aria-pressed=true] { box-shadow:inset 0 0 0 1px var(--tide); border-color:var(--tide); background:var(--tide-soft); color:var(--tide) }
+.fc-dots { display:flex; gap:3px; align-items:center }
+.fc-dots i,.fc-key i { width:6px; height:6px; display:inline-block; border-radius:50%; flex:none }
+.fc-expected { background:var(--chart-2) }
+.fc-logged { background:var(--inflow) }
+.fc-overdue { background:var(--danger) }
+.fc-booked { background:var(--warning) }
+.fc-key { font-size:.85em; gap:12px; color:var(--ink-muted) }
+.fc-bill-name { font-size:.77em; white-space:nowrap; max-width:100%; text-overflow:ellipsis; overflow:hidden }
+.fc-grid button { min-width:0; grid-template-columns:minmax(0,1fr) }
+.fc-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+.fc-form [hidden] { display:none }
+.fc-form > p,.fc-form > .fc-check { grid-column:1/-1; margin:0 }
+.fc-form .hz-field,.fc-form .hz-field > * { max-width:100%; min-width:0 }
+.fc-scroll { max-height:420px; overflow:auto; scrollbar-width:thin }
+.fc-row { padding:12px 0; gap:12px; border-top:1px solid var(--line) }
+.fc-row:last-child { padding-bottom:2px }
+.fc-desc,.fc-figure { display:flex; flex-direction:column; gap:4px; min-width:0 }
+.fc-desc { flex:1 }
+.fc-desc a { color:var(--ink); font-weight:600; text-decoration:none }
+.fc-figure { align-items:flex-end; text-align:right; max-width:48% }
+.fc-plans { gap:0 }
+.fc-plans > :first-child { margin-bottom:12px }
+.fc-agenda > .hz-textbtn { align-self:flex-start }
+@container plans (max-width:860px) {
+  .fc-calendar { grid-template-columns:minmax(0,1fr) }
+  .fc-figures { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@container plans (max-width:545px) {
+  .fc-figures { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .fc-figures > :last-child { grid-column:1/-1; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap }
+  .fc-day { padding:5px 0; gap:2px; min-height:44px; grid-template-rows:auto 8px }
+  .fc-grid { gap:3px }
+  .fc-bill-name,.fc-row > .hz-cat { display:none }
+  .fc-key { gap:9px }
+  .fc-grid > span { font-size:.78em }
+  .fc-actions > .fc-cluster { width:100%; justify-content:space-between }
+  .fc-actions > .fc-cluster > * { flex:1 }
+  .fc-actions > .fc-cluster .hz-btn { padding-inline:10px; white-space:normal }
+  .fc-actions > .fc-cluster .hz-select { flex-basis:42%; padding-left:9px }
+  .fc-plans .fc-row { display:grid; grid-template-columns:minmax(0,1fr) auto }
+  .fc-plans .fc-desc { grid-row:span 2 }
+  .fc-plans .fc-row > .qz-amount { max-width:37cqi }
+}
+@media(max-width:420px) {
+  .fc-form { gap:10px; grid-template-columns:minmax(0,1fr) }
+}
+
+.fc-plot { --pick:0% }
+.fc-track { position:relative }
+.fc-track::after { position:absolute; content:""; inset:0 auto 0 var(--pick); border-left:1px dashed var(--tide); pointer-events:none }
+.fc-plot input { display:block; margin-block:2px; appearance:none; background:transparent; padding:0; border:0 }
+.fc-plot input::-webkit-slider-runnable-track { height:3px; background:var(--mist); border-radius:3px }
+.fc-plot input::-webkit-slider-thumb { appearance:none; width:14px; height:14px; border-radius:50%; margin-top:-6px; background:var(--tide); box-shadow:0 0 0 2px var(--surface) }
+.fc-plot input::-moz-range-track { height:3px; background:var(--mist) }
+.fc-plot input::-moz-range-thumb { width:14px; height:14px; border-radius:50%; background:var(--tide); border:2px solid var(--surface) }
+.fc-desc a { overflow-wrap:anywhere }
+.fc-link:is(a) { text-decoration:none }
+.fc-summary .fc-check { min-height:34px }
+.fc-page .fc-calendar button:focus-visible,.fc-page .fc-plot input:focus-visible { outline:2px solid var(--focus-ring); outline-offset:1px }
+@container plans (max-width:330px) {
+  .fc-page .fc-actions > .fc-cluster > * { flex-basis:100%; max-width:100% }
+  .fc-actions > .fc-cluster .hz-select { flex-basis:100% }
+  .fc-figures { grid-template-columns:minmax(0,1fr); gap:10px }
+  .fc-figures > div,.fc-figures > div:last-child { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:baseline; gap:3px 8px }
+  .fc-figures > div > span:last-of-type:empty { display:none }
+  .fc-figures > div > span:last-of-type:not(:empty) { flex-basis:100% }
+  .fc-plot output { text-align:center; flex-basis:100%; order:-1 }
+  .fc-plans .fc-row { grid-template-columns:minmax(0,1fr); gap:6px }
+  .fc-plans .fc-row > .qz-amount { max-width:100% }
+  .fc-plans .fc-row > button { justify-self:start }
+  .fc-agenda .fc-row { align-items:start; flex-direction:column; gap:6px }
+  .fc-agenda .fc-figure { align-items:flex-start; max-width:100%; text-align:left }
+  .fc-grid > span { font-size:.68em; letter-spacing:-.03em; white-space:nowrap }
+  .fc-key { font-size:.78em }
+}

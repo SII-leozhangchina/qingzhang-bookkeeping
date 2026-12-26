@@ -1,0 +1,28 @@
+# Private local data, credentials and generated files
+node_modules/
+.local-dev-data/
+/data/
+.env*
+*.pem
+*.key
+.DS_Store
+coverage/
+shots/
+artifacts/
+logs/
+*.log
+.agent/
+.agents/
+.codex/
+/accounts/
+private-data/
+bindings.json
+*.webloc
+**/ledger.json
+*.plist
+*.backup*
+*.csv
+*.xlsx
+*.xls
+*.pdf
+# The application source in dist/ is checked in directly.

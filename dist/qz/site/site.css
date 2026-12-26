@@ -1,0 +1,6 @@
+/* Community summaries, invitations and requests. */
+#public-community { display:flex; flex-direction:column; gap:24px; }
+[data-theme="dark"] .qz-site-landscape { filter:brightness(.3) saturate(.8); }
+[data-theme="contrast"] .qz-site-landscape { display:none; }
+.qz-pay-facts{padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font:400 15px/22px var(--font-sans)}.qz-pay-facts>strong{text-align:right;overflow-wrap:anywhere}
+[data-theme="dark"] .qz-focus-art{filter:brightness(.42) saturate(.8)}[data-theme="dark"] .qz-focus-fade{background:linear-gradient(180deg,var(--ground) 38%,rgba(3,21,26,.4) 70%,rgba(3,21,26,0))!important}

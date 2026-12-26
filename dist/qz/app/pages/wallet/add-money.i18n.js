@@ -1,0 +1,26 @@
+export default {
+  en: {
+    'walletAdd.title': 'Add money',
+    'walletAdd.youPay': 'You pay',
+    'walletAdd.method': 'Pay with',
+    'walletAdd.card': 'Bank card',
+    'walletAdd.cardDesc': 'Simulated card payment with a {fee} fee.',
+    'walletAdd.bank': 'Bank transfer',
+    'walletAdd.bankDesc': 'Simulated bank transfer with a {fee} fee.',
+    'walletAdd.receivePrompt': 'Already testing a transfer from another wallet?',
+    'walletAdd.receiveLink': 'Record a simulated receipt',
+    'walletAdd.approve': 'Add {amount} in sandbox',
+  },
+  zh: {
+    'walletAdd.title': '充值',
+    'walletAdd.youPay': '你支付',
+    'walletAdd.method': '付款方式',
+    'walletAdd.card': '银行卡',
+    'walletAdd.cardDesc': '模拟银行卡付款，手续费率为 {fee}。',
+    'walletAdd.bank': '银行转账',
+    'walletAdd.bankDesc': '模拟银行转账，手续费率为 {fee}。',
+    'walletAdd.receivePrompt': '正在测试从其他钱包转入？',
+    'walletAdd.receiveLink': '记录模拟收款',
+    'walletAdd.approve': '在沙盒中充值 {amount}',
+  },
+};

@@ -1,0 +1,36 @@
+/* "you" slice: the few rules bundle.css lacks (from the design boards' own <style>). */
+
+/* Inbox (Inbox.dc.html .ib-unread) */
+.ys-unread { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--tide); margin-right: 8px; vertical-align: middle; flex: none; }
+.ys-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+@media (max-width: 599px) { .ys-chips .hz-chip { min-height: 44px; } }
+
+/* States (States.dc.html .st-grid/.st) */
+.ys-st-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 16px; align-items: stretch; }
+.ys-st { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--surface-sunken); min-width: 0; }
+.ys-st__name { display: flex; flex-direction: column; gap: 2px; }
+.ys-st__stage { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; min-width: 0; }
+.ys-st__stage .hz-empty { padding: 28px 18px; gap: 10px; }
+
+/* Junior home (JuniorHome.dc.html .jr*) */
+.jr { min-height: 100vh; background: var(--ground); display: flex; flex-direction: column; }
+.jr__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 24px; max-width: 960px; width: 100%; margin: 0 auto; box-sizing: border-box; flex-wrap: wrap; }
+.jr__main { display: flex; flex-direction: column; gap: 20px; max-width: 960px; width: 100%; margin: 0 auto; padding: 8px 24px 64px; box-sizing: border-box; }
+.jr__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.jr__jar { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; align-items: center; }
+.jr__fill { transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.jr__big { font: 700 44px/50px var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.jr__btn { min-height: 64px; font-size: 18px; }
+.jr__chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.jr__chips label { position: relative; }
+.jr__chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.jr__chips .hz-chip { min-height: 44px; font-size: 16px; }
+.jr__chips input:checked + .hz-chip { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.jr__chips input:focus-visible + .hz-chip { outline: 2px solid var(--focus, var(--brand)); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .jr__grid { grid-template-columns: minmax(0, 1fr); }
+  .jr__jar { grid-template-columns: 110px minmax(0, 1fr); gap: 16px; }
+  .jr__big { font-size: 36px; line-height: 42px; }
+  .jr__top, .jr__main { padding-left: 16px; padding-right: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .jr__fill { transition: none; } }
